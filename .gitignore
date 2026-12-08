@@ -1,0 +1,15 @@
+# Credenciales reales de base de datos
+config/db.php
+
+# Archivos comprimidos y respaldos temporales
+*.zip
+*.sql
+!sql/element_gym.sql
+
+# Archivos del sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+#Agent
+.agent/

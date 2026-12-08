@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELEMENT GYM — Administración Integral</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <aside id="contenedor-alertas" class="contenedor-alertas" aria-live="polite" aria-atomic="true"></aside>
+
+    <header id="barra-global" class="barra-global oculto">
+        <div class="barra-global-contenido">
+            <div class="marca-bloque">
+                <span class="marca-isotipo" aria-hidden="true">EG</span>
+                <div>
+                    <h1 class="marca-nombre">ELEMENT GYM</h1>
+                    <p class="marca-subtitulo">Sistema de Administración</p>
+                </div>
+            </div>
+
+            <div class="usuario-sesion-info">
+                <div class="usuario-datos">
+                    <span id="header-usuario-nombre" class="usuario-nombre">Usuario</span>
+                    <span id="header-usuario-rol" class="badge-rol">ROL</span>
+                </div>
+                <button type="button" id="btn-volver-menu-header" class="btn btn-secundario btn-sm oculto"
+                    data-vista="vista-menu">
+                    Menú Principal
+                </button>
+                <button type="button" id="btn-cerrar-sesion-header" class="btn btn-secundario btn-sm">
+                    Cerrar Sesión
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-contenedor">
+
+        <section id="vista-login" class="vista">
+            <article class="tarjeta-login">
+                <header class="login-encabezado">
+                    <div class="marca-isotipo marca-isotipo-lg" aria-hidden="true">EG</div>
+                    <h1 class="login-titulo">ELEMENT GYM</h1>
+                    <p class="login-subtitulo">Acceso al panel administrativo</p>
+                </header>
+
+                <div id="login-error" class="alerta-inline alerta-inline-error oculto" role="alert"></div>
+
+                <form id="form-login" class="formulario-vertical" novalidate>
+                    <div class="campo-grupo">
+                        <label for="login-usuario">Usuario</label>
+                        <input type="text" id="login-usuario" name="username" placeholder="Ej. admin o entrenador1"
+                            autocomplete="username" required>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="login-password">Contraseña</label>
+                        <input type="password" id="login-password" name="password" placeholder="Ingresa tu contraseña"
+                            autocomplete="current-password" required>
+                    </div>
+
+                    <button type="submit" id="btn-login-submit" class="btn btn-primario btn-bloque">
+                        Iniciar Sesión
+                    </button>
+                </form>
+
+                <footer class="login-ayuda">
+                    <p>¿Problemas para ingresar? Solicita soporte al encargado del gimnasio.</p>
+                </footer>
+            </article>
+        </section>
+
+        <section id="vista-menu" class="vista oculto">
+            <header class="vista-encabezado">
+                <div>
+                    <h2>Menú Principal</h2>
+                    <p class="vista-descripcion">Selecciona el módulo que deseas gestionar.</p>
+                </div>
+            </header>
+
+            <nav class="grid-menu" aria-label="Módulos del sistema">
+                <button type="button" class="tarjeta-menu" data-accion="ir-registro-nuevo">
+                    <span class="tarjeta-menu-icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="8.5" cy="7" r="4" />
+                            <line x1="20" y1="8" x2="20" y2="14" />
+                            <line x1="23" y1="11" x2="17" y2="11" />
+                        </svg>
+                    </span>
+                    <span class="tarjeta-menu-titulo">Registrar Miembro</span>
+                    <span class="tarjeta-menu-desc">Alta de nuevo socio y pago inicial</span>
+                </button>
+
+                <button type="button" class="tarjeta-menu" data-vista="vista-consulta">
+                    <span class="tarjeta-menu-icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                    </span>
+                    <span class="tarjeta-menu-titulo">Consultar Miembros</span>
+                    <span class="tarjeta-menu-desc">Búsqueda, filtros y edición de socios</span>
+                </button>
+
+                <button type="button" class="tarjeta-menu" data-vista="vista-pagos">
+                    <span class="tarjeta-menu-icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="5" width="20" height="14" rx="2" />
+                            <line x1="2" y1="10" x2="22" y2="10" />
+                        </svg>
+                    </span>
+                    <span class="tarjeta-menu-titulo">Control de Pagos</span>
+                    <span class="tarjeta-menu-desc">Renovaciones, vigencia e historial</span>
+                </button>
+
+                <button type="button" class="tarjeta-menu" data-vista="vista-lesiones">
+                    <span class="tarjeta-menu-icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <line x1="12" y1="8" x2="12" y2="16" />
+                            <line x1="8" y1="12" x2="16" y2="12" />
+                        </svg>
+                    </span>
+                    <span class="tarjeta-menu-titulo">Miembros con Lesión</span>
+                    <span class="tarjeta-menu-desc">Seguimiento físico y altas médicas</span>
+                </button>
+
+                <button type="button" class="tarjeta-menu" data-vista="vista-entrenadores">
+                    <span class="tarjeta-menu-icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </span>
+                    <span class="tarjeta-menu-titulo">Entrenadores Personalizados</span>
+                    <span class="tarjeta-menu-desc">Asignación y gestión de instructores</span>
+                </button>
+
+                <button type="button" class="tarjeta-menu" data-vista="vista-promociones">
+                    <span class="tarjeta-menu-icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                            <line x1="7" y1="7" x2="7.01" y2="7" />
+                        </svg>
+                    </span>
+                    <span class="tarjeta-menu-titulo">Promociones</span>
+                    <span class="tarjeta-menu-desc">Descuentos activos en mensualidad</span>
+                </button>
+
+                <button type="button" class="tarjeta-menu tarjeta-menu-deshabilitada" disabled
+                    title="Próximamente: módulo de reportes fuera de esta versión">
+                    <span class="tarjeta-menu-icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10" />
+                            <line x1="12" y1="20" x2="12" y2="4" />
+                            <line x1="6" y1="20" x2="6" y2="14" />
+                        </svg>
+                    </span>
+                    <span class="tarjeta-menu-titulo">Reportes</span>
+                    <span class="badge-proximamente">Próximamente</span>
+                </button>
+
+                <button type="button" id="btn-menu-cerrar-sesion" class="tarjeta-menu tarjeta-menu-salir">
+                    <span class="tarjeta-menu-icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" y1="12" x2="9" y2="12" />
+                        </svg>
+                    </span>
+                    <span class="tarjeta-menu-titulo">Cerrar Sesión</span>
+                    <span class="tarjeta-menu-desc">Finalizar sesión de trabajo actual</span>
+                </button>
+            </nav>
+        </section>
+
+        <section id="vista-registro" class="vista oculto">
+            <header class="vista-encabezado">
+                <div>
+                    <h2 id="registro-titulo">Registrar Nuevo Miembro</h2>
+                    <p id="registro-subtitulo" class="vista-descripcion">
+                        Completa los datos personales y el pago inicial para activar la membresía por 30 días.
+                    </p>
+                </div>
+                <button type="button" class="btn btn-secundario" data-vista="vista-menu">Volver al Menú</button>
+            </header>
+
+            <form id="form-miembro" class="tarjeta-panel" novalidate>
+                <input type="hidden" id="miembro-id-edicion" value="">
+
+                <fieldset class="grupo-formulario">
+                    <legend>Datos del Miembro</legend>
+                    <div class="grid-2col">
+                        <div class="campo-grupo">
+                            <label for="reg-nombre">Nombre completo *</label>
+                            <input type="text" id="reg-nombre" name="nombre" maxlength="100"
+                                placeholder="Ej. Ana García López" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="reg-telefono">Teléfono (10 dígitos) *</label>
+                            <input type="tel" id="reg-telefono" name="telefono" maxlength="10" pattern="\d{10}"
+                                placeholder="Ej. 4921234567" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="reg-fecha-inscripcion">Fecha de inscripción *</label>
+                            <input type="date" id="reg-fecha-inscripcion" name="fecha_inscripcion" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="reg-nivel">Nivel *</label>
+                            <select id="reg-nivel" name="nivel" required>
+                                <option value="Principiante">Principiante</option>
+                                <option value="Intermedio">Intermedio</option>
+                                <option value="Avanzado">Avanzado</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="grupo-formulario">
+                    <legend>Condición Física, Entrenador y Promoción</legend>
+                    <div class="grid-3col">
+                        <div class="bloque-condicional">
+                            <span class="label-bloque">¿Presenta lesión?</span>
+                            <div class="grupo-radios">
+                                <label class="radio-opcion">
+                                    <input type="radio" name="presenta_lesion" value="0" checked> No
+                                </label>
+                                <label class="radio-opcion">
+                                    <input type="radio" name="presenta_lesion" value="1"> Sí
+                                </label>
+                            </div>
+                            <div class="campo-grupo">
+                                <label for="reg-tipo-lesion">Tipo o zona de lesión</label>
+                                <input type="text" id="reg-tipo-lesion" maxlength="120"
+                                    placeholder="Ej. Rodilla izquierda" disabled>
+                            </div>
+                            <div class="campo-grupo">
+                                <label for="reg-obs-lesion">Observaciones</label>
+                                <textarea id="reg-obs-lesion" rows="2" placeholder="Indicaciones o ejercicios a evitar"
+                                    disabled></textarea>
+                            </div>
+                        </div>
+
+                        <div class="bloque-condicional">
+                            <span class="label-bloque">¿Entrenador personalizado? <small>(sin costo
+                                    extra)</small></span>
+                            <div class="grupo-radios">
+                                <label class="radio-opcion">
+                                    <input type="radio" name="solicita_entrenador" value="0" checked> No
+                                </label>
+                                <label class="radio-opcion">
+                                    <input type="radio" name="solicita_entrenador" value="1"> Sí
+                                </label>
+                            </div>
+                            <div class="campo-grupo">
+                                <label for="reg-entrenador">Seleccionar entrenador</label>
+                                <select id="reg-entrenador" disabled>
+                                    <option value="">-- Asignar después --</option>
+                                </select>
+                            </div>
+                            <p class="texto-ayuda">El apoyo de entrenador personalizado no incrementa la mensualidad.
+                            </p>
+                        </div>
+
+                        <div class="bloque-condicional">
+                            <span class="label-bloque">¿Aplica promoción?</span>
+                            <div class="grupo-radios">
+                                <label class="radio-opcion">
+                                    <input type="radio" name="aplica_promocion" value="0" checked> No
+                                </label>
+                                <label class="radio-opcion">
+                                    <input type="radio" name="aplica_promocion" value="1"> Sí
+                                </label>
+                            </div>
+                            <div class="campo-grupo">
+                                <label for="reg-promocion">Tipo de promoción</label>
+                                <select id="reg-promocion" disabled>
+                                    <option value="">-- Seleccionar --</option>
+                                </select>
+                            </div>
+                            <div class="campo-grupo">
+                                <label for="reg-obs-promocion">Observaciones de promoción</label>
+                                <input type="text" id="reg-obs-promocion" placeholder="Ej. Credencial vigente" disabled>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset id="bloque-pago-inicial" class="grupo-formulario">
+                    <legend>Pago Inicial (Membresía de 30 días)</legend>
+                    <div class="grid-4col">
+                        <div class="campo-grupo">
+                            <label for="reg-fecha-pago">Fecha de pago *</label>
+                            <input type="date" id="reg-fecha-pago" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="reg-vencimiento-preview">Vencimiento (+30 días)</label>
+                            <input type="date" id="reg-vencimiento-preview" readonly tabindex="-1">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="reg-monto">Monto (MXN) *</label>
+                            <input type="number" id="reg-monto" step="0.01" min="0" value="200.00" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="reg-metodo-pago">Método de pago *</label>
+                            <select id="reg-metodo-pago" required>
+                                <option value="Efectivo">Efectivo</option>
+                                <option value="Transferencia">Transferencia</option>
+                                <option value="Tarjeta">Tarjeta</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="acciones-formulario">
+                    <button type="button" id="btn-cancelar-registro" class="btn btn-secundario">Cancelar</button>
+                    <button type="submit" id="btn-guardar-miembro" class="btn btn-primario">Guardar Miembro</button>
+                    <button type="submit" id="btn-actualizar-miembro" class="btn btn-primario oculto">Actualizar
+                        Miembro</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="vista-consulta" class="vista oculto">
+            <header class="vista-encabezado">
+                <div>
+                    <h2>Consultar Miembros</h2>
+                    <p class="vista-descripcion">Filtra por nombre, teléfono, ID, vigencia, nivel o entrenador asignado.
+                    </p>
+                </div>
+                <div class="acciones-linea">
+                    <button type="button" class="btn btn-primario" data-accion="ir-registro-nuevo">+ Nuevo
+                        Miembro</button>
+                    <button type="button" class="btn btn-secundario" data-vista="vista-menu">Volver al Menú</button>
+                </div>
+            </header>
+
+            <div class="tarjeta-panel">
+                <div class="barra-filtros">
+                    <div class="campo-grupo filtro-busqueda">
+                        <label for="consulta-buscar">Buscar por ID, nombre o teléfono</label>
+                        <input type="search" id="consulta-buscar" placeholder="Escribe para buscar en tiempo real...">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="filtro-estado">Estado</label>
+                        <select id="filtro-estado">
+                            <option value="">Todos</option>
+                            <option value="ACTIVO">ACTIVO</option>
+                            <option value="VENCIDO">VENCIDO</option>
+                        </select>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="filtro-nivel">Nivel</label>
+                        <select id="filtro-nivel">
+                            <option value="">Todos</option>
+                            <option value="Principiante">Principiante</option>
+                            <option value="Intermedio">Intermedio</option>
+                            <option value="Avanzado">Avanzado</option>
+                        </select>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="filtro-entrenador">Entrenador</label>
+                        <select id="filtro-entrenador">
+                            <option value="">Todos</option>
+                            <option value="con">Con entrenador</option>
+                            <option value="sin">Sin entrenador</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="barra-resumen">
+                    <span id="consulta-contador" class="contador-resultados">Mostrando 0 miembros</span>
+                </div>
+
+                <div class="tabla-contenedor">
+                    <table class="tabla-datos">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Teléfono</th>
+                                <th>Nivel</th>
+                                <th>Último Pago</th>
+                                <th>Vencimiento</th>
+                                <th>Entrenador</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-miembros-body">
+                            <tr>
+                                <td colspan="9" class="celda-vacia">Cargando miembros...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="vista-pagos" class="vista oculto">
+            <header class="vista-encabezado">
+                <div>
+                    <h2>Control de Pagos</h2>
+                    <p class="vista-descripcion">Consulta la vigencia del socio, registra nuevos pagos y revisa el
+                        historial completo.</p>
+                </div>
+                <button type="button" class="btn btn-secundario" data-vista="vista-menu">Volver al Menú</button>
+            </header>
+
+            <article class="tarjeta-panel">
+                <form id="form-buscar-pago" class="busqueda-inline">
+                    <div class="campo-grupo flex-1">
+                        <label for="pagos-buscar-input">Buscar socio por ID, nombre o teléfono</label>
+                        <input type="search" id="pagos-buscar-input" placeholder="Ej. 6, Mariana o 4926667788" required>
+                    </div>
+                    <button type="submit" class="btn btn-primario">Buscar Socio</button>
+                </form>
+
+                <div id="pagos-coincidencias" class="lista-coincidencias oculto"></div>
+            </article>
+
+            <div id="pagos-detalle-contenedor" class="grid-pagos oculto">
+                <article class="tarjeta-panel">
+                    <div class="perfil-encabezado">
+                        <div>
+                            <span id="pago-miembro-id" class="etiqueta-id">ID #0</span>
+                            <h3 id="pago-miembro-nombre">Nombre del Miembro</h3>
+                        </div>
+                        <span id="pago-miembro-estado" class="badge-estado">--</span>
+                    </div>
+
+                    <dl class="lista-detalles">
+                        <div>
+                            <dt>Teléfono</dt>
+                            <dd id="pago-miembro-telefono">--</dd>
+                        </div>
+                        <div>
+                            <dt>Nivel</dt>
+                            <dd id="pago-miembro-nivel">--</dd>
+                        </div>
+                        <div>
+                            <dt>Entrenador asignado</dt>
+                            <dd id="pago-miembro-entrenador">Sin asignar</dd>
+                        </div>
+                        <div>
+                            <dt>Promoción activa</dt>
+                            <dd id="pago-miembro-promocion">Ninguna (Tarifa regular $200.00)</dd>
+                        </div>
+                        <div>
+                            <dt>Último pago</dt>
+                            <dd id="pago-miembro-ultimo">--</dd>
+                        </div>
+                        <div>
+                            <dt>Vencimiento actual</dt>
+                            <dd id="pago-miembro-vencimiento">--</dd>
+                        </div>
+                    </dl>
+                </article>
+
+                <article class="tarjeta-panel">
+                    <h3>Registrar Nuevo Pago</h3>
+                    <form id="form-registrar-pago" class="formulario-vertical" novalidate>
+                        <input type="hidden" id="pago-form-id-miembro" value="">
+
+                        <div class="grid-2col">
+                            <div class="campo-grupo">
+                                <label for="pago-fecha">Fecha de pago *</label>
+                                <input type="date" id="pago-fecha" required>
+                            </div>
+                            <div class="campo-grupo">
+                                <label for="pago-vencimiento-nuevo">Próximo vencimiento (+30 días)</label>
+                                <input type="date" id="pago-vencimiento-nuevo" readonly tabindex="-1">
+                            </div>
+                            <div class="campo-grupo">
+                                <label for="pago-monto">Monto a cobrar (MXN) *</label>
+                                <input type="number" id="pago-monto" step="0.01" min="0" required>
+                            </div>
+                            <div class="campo-grupo">
+                                <label for="pago-metodo">Método de pago *</label>
+                                <select id="pago-metodo" required>
+                                    <option value="Efectivo">Efectivo</option>
+                                    <option value="Transferencia">Transferencia</option>
+                                    <option value="Tarjeta">Tarjeta</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="acciones-formulario">
+                            <button type="submit" class="btn btn-primario">Registrar Pago</button>
+                        </div>
+                    </form>
+                </article>
+
+                <article class="tarjeta-panel span-completo">
+                    <div class="subencabezado-tabla">
+                        <h3>Historial de Pagos</h3>
+                        <span id="pagos-historial-total" class="contador-resultados">0 pagos</span>
+                    </div>
+                    <div class="tabla-contenedor">
+                        <table class="tabla-datos">
+                            <thead>
+                                <tr>
+                                    <th>Folio</th>
+                                    <th>Fecha de Pago</th>
+                                    <th>Vencimiento</th>
+                                    <th>Monto</th>
+                                    <th>Método</th>
+                                    <th>Promoción</th>
+                                    <th>Registró</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-historial-pagos">
+                                <tr>
+                                    <td colspan="7" class="celda-vacia">Sin pagos registrados.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="vista-lesiones" class="vista oculto">
+            <header class="vista-encabezado">
+                <div>
+                    <h2>Miembros con Lesión</h2>
+                    <p class="vista-descripcion">Registra nuevas lesiones, actualiza indicaciones o márcalas como
+                        resueltas.</p>
+                </div>
+                <button type="button" class="btn btn-secundario" data-vista="vista-menu">Volver al Menú</button>
+            </header>
+
+            <div class="grid-dos-paneles">
+                <article class="tarjeta-panel">
+                    <h3>Registrar Nueva Lesión</h3>
+                    <form id="form-nueva-lesion" class="formulario-vertical" novalidate>
+                        <div class="campo-grupo">
+                            <label for="lesion-miembro-select">Miembro *</label>
+                            <select id="lesion-miembro-select" required>
+                                <option value="">-- Seleccionar miembro --</option>
+                            </select>
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="lesion-tipo">Tipo o zona de lesión *</label>
+                            <input type="text" id="lesion-tipo" maxlength="120" placeholder="Ej. Tobillo derecho"
+                                required>
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="lesion-fecha">Fecha de registro *</label>
+                            <input type="date" id="lesion-fecha" required>
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="lesion-observaciones">Observaciones</label>
+                            <textarea id="lesion-observaciones" rows="3"
+                                placeholder="Recomendaciones de entrenamiento"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primario">Registrar Lesión</button>
+                    </form>
+                </article>
+
+                <article class="tarjeta-panel">
+                    <div class="subencabezado-tabla">
+                        <h3>Lesiones Activas</h3>
+                        <span id="lesiones-contador" class="contador-resultados">0 activas</span>
+                    </div>
+                    <div class="tabla-contenedor">
+                        <table class="tabla-datos">
+                            <thead>
+                                <tr>
+                                    <th>ID Miembro</th>
+                                    <th>Nombre</th>
+                                    <th>Lesión</th>
+                                    <th>Observaciones</th>
+                                    <th>Fecha</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-lesiones-body">
+                                <tr>
+                                    <td colspan="6" class="celda-vacia">Cargando lesiones...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="vista-entrenadores" class="vista oculto">
+            <header class="vista-encabezado">
+                <div>
+                    <h2>Entrenadores Personalizados</h2>
+                    <p class="vista-descripcion">Asigna entrenadores a socios que lo soliciten y administra el equipo.
+                    </p>
+                </div>
+                <button type="button" class="btn btn-secundario" data-vista="vista-menu">Volver al Menú</button>
+            </header>
+
+            <div class="tabs-barra" role="tablist">
+                <button type="button" id="tab-btn-asignacion" class="tab-btn tab-activa" role="tab"
+                    aria-selected="true">
+                    Asignación a Miembros
+                </button>
+                <button type="button" id="tab-btn-gestion-entrenadores" class="tab-btn oculto" role="tab"
+                    aria-selected="false">
+                    Gestionar / Crear Entrenadores
+                </button>
+            </div>
+
+            <article id="tab-panel-asignacion" class="tarjeta-panel">
+                <div class="subencabezado-tabla">
+                    <h3>Socios que Solicitaron Entrenador Personalizado</h3>
+                    <span id="solicitudes-contador" class="contador-resultados">0 solicitudes</span>
+                </div>
+                <div class="tabla-contenedor">
+                    <table class="tabla-datos">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Miembro</th>
+                                <th>Nivel</th>
+                                <th>Estado</th>
+                                <th>Entrenador Asignado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-solicitudes-entrenador">
+                            <tr>
+                                <td colspan="6" class="celda-vacia">Cargando solicitudes...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <div id="tab-panel-gestion-entrenadores" class="grid-dos-paneles oculto">
+                <article class="tarjeta-panel">
+                    <h3>Alta de Nuevo Entrenador</h3>
+                    <p class="texto-ayuda">Crea el perfil del entrenador y su cuenta de acceso con rol ENTRENADOR.</p>
+                    <form id="form-nuevo-entrenador" class="formulario-vertical" novalidate>
+                        <div class="campo-grupo">
+                            <label for="ent-nombre">Nombre completo *</label>
+                            <input type="text" id="ent-nombre" maxlength="100" placeholder="Ej. Marco Antonio Silva"
+                                required>
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="ent-especialidad">Especialidad *</label>
+                            <input type="text" id="ent-especialidad" maxlength="100"
+                                placeholder="Ej. Fuerza / Cross Training" required>
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="ent-turno">Turno *</label>
+                            <select id="ent-turno" required>
+                                <option value="Matutino">Matutino</option>
+                                <option value="Vespertino">Vespertino</option>
+                                <option value="Ambos">Ambos</option>
+                            </select>
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="ent-username">Usuario de acceso *</label>
+                            <input type="text" id="ent-username" maxlength="50" placeholder="Ej. entrenador3" required>
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="ent-password">Contraseña (mín. 6 caracteres) *</label>
+                            <input type="password" id="ent-password" minlength="6" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn btn-primario">Crear Entrenador y Cuenta</button>
+                    </form>
+                </article>
+
+                <article class="tarjeta-panel">
+                    <div class="subencabezado-tabla">
+                        <h3>Entrenadores Registrados</h3>
+                        <span id="entrenadores-contador" class="contador-resultados">0 entrenadores</span>
+                    </div>
+                    <div class="tabla-contenedor">
+                        <table class="tabla-datos">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Especialidad</th>
+                                    <th>Turno</th>
+                                    <th>Usuario</th>
+                                    <th>Socios</th>
+                                    <th>Estado</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-entrenadores-admin">
+                                <tr>
+                                    <td colspan="7" class="celda-vacia">Cargando entrenadores...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="vista-promociones" class="vista oculto">
+            <header class="vista-encabezado">
+                <div>
+                    <h2>Promociones</h2>
+                    <p class="vista-descripcion">Asigna o retira descuentos de mensualidad con cálculo automático sobre
+                        $200.00 MXN.</p>
+                </div>
+                <button type="button" class="btn btn-secundario" data-vista="vista-menu">Volver al Menú</button>
+            </header>
+
+            <article class="tarjeta-panel">
+                <form id="form-asignar-promocion" class="formulario-vertical" novalidate>
+                    <div class="grid-2col">
+                        <div class="campo-grupo">
+                            <label for="promo-miembro-select">Seleccionar Miembro (ID o Nombre) *</label>
+                            <select id="promo-miembro-select" required>
+                                <option value="">-- Seleccionar miembro --</option>
+                            </select>
+                            <p id="promo-estado-actual" class="texto-ayuda">Selecciona un socio para revisar su
+                                promoción actual.</p>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <span class="label-bloque">¿Aplica promoción?</span>
+                            <div class="grupo-radios">
+                                <label class="radio-opcion">
+                                    <input type="radio" name="promo_aplica" value="1" checked> Sí
+                                </label>
+                                <label class="radio-opcion">
+                                    <input type="radio" name="promo_aplica" value="0"> No (tarifa regular)
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="promo-tipo-select">Tipo de promoción</label>
+                            <select id="promo-tipo-select">
+                                <option value="">-- Seleccionar promoción --</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label>Mensualidad resultante (vista previa)</label>
+                            <div id="promo-preview-monto" class="caja-calculo">$200.00 MXN</div>
+                        </div>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="promo-observaciones">Observaciones</label>
+                        <input type="text" id="promo-observaciones"
+                            placeholder="Ej. Presentó credencial estudiantil vigente">
+                    </div>
+
+                    <div class="acciones-formulario">
+                        <button type="submit" class="btn btn-primario">Guardar Promoción</button>
+                    </div>
+                </form>
+            </article>
+
+            <article class="tarjeta-panel">
+                <div class="subencabezado-tabla">
+                    <h3>Miembros con Promoción Activa</h3>
+                    <span id="promos-activas-contador" class="contador-resultados">0 miembros</span>
+                </div>
+                <div class="tabla-contenedor">
+                    <table class="tabla-datos">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Miembro</th>
+                                <th>Promoción</th>
+                                <th>Descuento</th>
+                                <th>Mensualidad</th>
+                                <th>Observaciones</th>
+                                <th>Fecha</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-miembros-promociones">
+                            <tr>
+                                <td colspan="8" class="celda-vacia">Cargando promociones activas...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <div id="modal-editar-lesion" class="modal-fondo oculto" role="dialog" aria-modal="true"
+        aria-labelledby="modal-lesion-titulo">
+        <article class="modal-tarjeta">
+            <header class="modal-encabezado">
+                <h3 id="modal-lesion-titulo">Editar Lesión</h3>
+                <button type="button" id="btn-cerrar-modal-lesion" class="btn btn-secundario btn-sm">Cerrar</button>
+            </header>
+            <form id="form-editar-lesion" class="formulario-vertical" novalidate>
+                <input type="hidden" id="edit-lesion-id">
+                <div class="campo-grupo">
+                    <label for="edit-lesion-tipo">Tipo o zona de lesión *</label>
+                    <input type="text" id="edit-lesion-tipo" maxlength="120" required>
+                </div>
+                <div class="campo-grupo">
+                    <label for="edit-lesion-obs">Observaciones</label>
+                    <textarea id="edit-lesion-obs" rows="3"></textarea>
+                </div>
+                <div class="acciones-formulario">
+                    <button type="button" id="btn-cancelar-modal-lesion" class="btn btn-secundario">Cancelar</button>
+                    <button type="submit" class="btn btn-primario">Guardar Cambios</button>
+                </div>
+            </form>
+        </article>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
