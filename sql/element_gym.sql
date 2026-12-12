@@ -1,7 +1,4 @@
--- ============================================================================
--- ELEMENT GYM - Esquema de Base de Datos (MySQL 8.0)
--- Charset: utf8mb4_unicode_ci
--- ============================================================================
+
 
 CREATE DATABASE IF NOT EXISTS element_gym
     CHARACTER SET utf8mb4

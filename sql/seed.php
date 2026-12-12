@@ -104,7 +104,7 @@ try {
         $idsEntrenadores[$ent['username']] = $idEnt;
     }
 
-    // 3. Catálogo de 4 promociones
+    // 3. Catálogo promociones
     $promocionesBase = [
         [1, 'Descuento Estudiante', 15.00, '15% de descuento en mensualidad con credencial escolar vigente.'],
         [2, 'Pago Anual Anticipado', 20.00, '20% de descuento por pago anticipado o tarifa anual.'],

@@ -208,7 +208,7 @@ function obtenerEstadoPagosMiembro(PDO $pdo, int $idMiembro): ?array
          INNER JOIN usuarios u ON p.id_usuario = u.id_usuario
          WHERE p.id_miembro = ?
          ORDER BY p.fecha_pago DESC, p.id_pago DESC'
-    );
+    );  
     $stmtHist->execute([$idMiembro]);
     $historial = $stmtHist->fetchAll();
 

@@ -1,6 +1,5 @@
 <?php
-/* API de Autenticación
- */
+/* API de Autenticación  */
 
 declare(strict_types=1);
 

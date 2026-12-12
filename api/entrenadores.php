@@ -61,7 +61,6 @@ try {
     }
 
     if ($method === 'POST') {
-        // Exclusivo ADMIN
         requireAdmin();
 
         $body = leerJsonBody();
@@ -131,7 +130,6 @@ try {
         $action = (string) ($_GET['action'] ?? $body['action'] ?? '');
 
         if ($action === 'asignar') {
-            // Permitido para ADMIN y ENTRENADOR
             $idMiembro = (int) ($body['id_miembro'] ?? 0);
             $idEntrenador = !empty($body['id_entrenador']) ? (int) $body['id_entrenador'] : null;
 
@@ -164,7 +162,6 @@ try {
             ], $idEntrenador ? 'Entrenador asignado correctamente.' : 'Asignación de entrenador removida.', 200);
         }
 
-        // Cualquier otra operación PUT sobre entrenadores/cuentas es exclusiva de ADMIN
         requireAdmin();
 
         $idEntrenador = (int) ($body['id_entrenador'] ?? 0);

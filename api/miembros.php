@@ -192,10 +192,13 @@ try {
         }
 
         if (isset($body['monto']) && $body['monto'] !== '' && $body['monto'] !== null) {
-            if (!is_numeric($body['monto']) || (float) $body['monto'] < 0) {
-                responderJson(false, null, 'El monto del pago inicial debe ser un número válido mayor o igual a 0.', 400);
+            if (!is_numeric($body['monto'])) {
+                responderJson(false, null, 'El monto del pago inicial debe ser un número válido mayor a 0.', 400);
             }
             $monto = round((float) $body['monto'], 2);
+            if (!is_finite($monto) || $monto <= 0) {
+                responderJson(false, null, 'El monto del pago inicial debe ser un número válido mayor a 0.', 400);
+            }
         } else {
             $monto = calcularMontoConDescuento($descuentoPct);
         }

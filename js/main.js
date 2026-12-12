@@ -614,8 +614,31 @@ function enlazarEventosRegistro() {
       if (esEdicion) {
         payload.id_miembro = Number(idEdicion)
       } else {
-        payload.fecha_pago = document.getElementById('reg-fecha-pago').value
-        payload.monto = Number(document.getElementById('reg-monto').value)
+        const fechaPago = document.getElementById('reg-fecha-pago').value
+        const montoStr = document.getElementById('reg-monto').value.trim()
+        const monto = Number(montoStr)
+
+        if (!fechaPago) {
+          mostrarNotificacion(
+            'La fecha de pago inicial es obligatoria.',
+            'error',
+          )
+          return
+        }
+        if (
+          montoStr === '' ||
+          !Number.isFinite(monto) ||
+          Math.round(monto * 100) <= 0
+        ) {
+          mostrarNotificacion(
+            'El monto del pago inicial debe ser un número mayor a 0.',
+            'error',
+          )
+          return
+        }
+
+        payload.fecha_pago = fechaPago
+        payload.monto = Math.round(monto * 100) / 100
         payload.metodo_pago = document.getElementById('reg-metodo-pago').value
       }
 
@@ -858,12 +881,19 @@ function enlazarEventosPagos() {
         document.getElementById('pago-form-id-miembro').value,
       )
       const fechaPago = document.getElementById('pago-fecha').value
-      const monto = Number(document.getElementById('pago-monto').value)
+      const montoStr = document.getElementById('pago-monto').value.trim()
+      const monto = Number(montoStr)
       const metodoPago = document.getElementById('pago-metodo').value
 
-      if (!idMiembro || !fechaPago || Number.isNaN(monto) || monto < 0) {
+      if (
+        !idMiembro ||
+        !fechaPago ||
+        montoStr === '' ||
+        !Number.isFinite(monto) ||
+        Math.round(monto * 100) <= 0
+      ) {
         mostrarNotificacion(
-          'Verifica los datos del pago antes de guardar.',
+          'El monto debe ser mayor a 0. Verifica los datos del pago antes de guardar.',
           'error',
         )
         return
@@ -875,7 +905,7 @@ function enlazarEventosPagos() {
           body: {
             id_miembro: idMiembro,
             fecha_pago: fechaPago,
-            monto,
+            monto: Math.round(monto * 100) / 100,
             metodo_pago: metodoPago,
           },
         })
