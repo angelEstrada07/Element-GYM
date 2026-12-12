@@ -399,6 +399,46 @@ try {
         responderJson(true, ['miembro' => $detalle], 'Datos del miembro actualizados correctamente.', 200);
     }
 
+    if ($method === 'DELETE') {
+        $body = leerJsonBody();
+        $idMiembro = (int) ($_GET['id'] ?? $_GET['id_miembro'] ?? $body['id_miembro'] ?? $body['id'] ?? 0);
+
+        if ($idMiembro <= 0) {
+            responderJson(false, null, 'Se requiere un id_miembro válido para eliminar.', 400);
+        }
+
+        $stmtExiste = $pdo->prepare('SELECT id_miembro, nombre FROM miembros WHERE id_miembro = ?');
+        $stmtExiste->execute([$idMiembro]);
+        $miembro = $stmtExiste->fetch();
+        if (!$miembro) {
+            responderJson(false, null, 'Miembro no encontrado.', 404);
+        }
+
+        $pdo->beginTransaction();
+
+        // Eliminar registros dependientes antes de borrar al miembro (pagos tiene ON DELETE RESTRICT)
+        $stmtDelPagos = $pdo->prepare('DELETE FROM pagos WHERE id_miembro = ?');
+        $stmtDelPagos->execute([$idMiembro]);
+
+        $stmtDelLesiones = $pdo->prepare('DELETE FROM lesiones WHERE id_miembro = ?');
+        $stmtDelLesiones->execute([$idMiembro]);
+
+        $stmtDelPromos = $pdo->prepare('DELETE FROM miembro_promociones WHERE id_miembro = ?');
+        $stmtDelPromos->execute([$idMiembro]);
+
+        $stmtDelMiembro = $pdo->prepare('DELETE FROM miembros WHERE id_miembro = ?');
+        $stmtDelMiembro->execute([$idMiembro]);
+
+        $pdo->commit();
+
+        responderJson(
+            true,
+            ['id_miembro' => $idMiembro],
+            'Miembro "' . $miembro['nombre'] . '" eliminado permanentemente.',
+            200
+        );
+    }
+
     responderJson(false, null, 'Método HTTP no soportado.', 405);
 } catch (PDOException $e) {
     if (isset($pdo) && $pdo->inTransaction()) {

@@ -824,6 +824,32 @@
         </article>
     </div>
 
+    <div id="modal-eliminar-miembro" class="modal-fondo oculto" role="dialog" aria-modal="true"
+        aria-labelledby="modal-eliminar-miembro-titulo">
+        <article class="modal-tarjeta">
+            <header class="modal-encabezado">
+                <h3 id="modal-eliminar-miembro-titulo">Eliminar Miembro</h3>
+                <button type="button" id="btn-cerrar-modal-eliminar-miembro"
+                    class="btn btn-secundario btn-sm">Cerrar</button>
+            </header>
+            <div class="formulario-vertical">
+                <input type="hidden" id="delete-miembro-id" value="">
+                <p id="delete-miembro-mensaje">
+                    ¿Estás seguro de que deseas eliminar permanentemente a este miembro?
+                </p>
+                <p class="texto-ayuda">
+                    Esta acción no se puede deshacer y eliminará también su historial de pagos, lesiones y promociones.
+                </p>
+                <div class="acciones-formulario">
+                    <button type="button" id="btn-cancelar-modal-eliminar-miembro"
+                        class="btn btn-secundario">Cancelar</button>
+                    <button type="button" id="btn-confirmar-eliminar-miembro" class="btn btn-peligro-suave">Eliminar
+                        Miembro</button>
+                </div>
+            </div>
+        </article>
+    </div>
+
     <script src="js/main.js"></script>
 </body>
 

@@ -716,6 +716,11 @@ function renderizarTablaConsulta(miembros) {
                             <button type="button" class="btn btn-primario btn-sm" data-pagos-miembro="${m.id_miembro}">
                                 Ver Pagos
                             </button>
+                            <button type="button" class="btn btn-peligro-suave btn-sm"
+                                data-eliminar-miembro="${m.id_miembro}"
+                                data-nombre-miembro="${escaparHtml(m.nombre)}">
+                                Eliminar
+                            </button>
                         </div>
                     </td>
                 </tr>
@@ -735,6 +740,22 @@ function renderizarTablaConsulta(miembros) {
       cargarPagosMiembro(Number(btn.dataset.pagosMiembro))
     })
   })
+
+  tbody.querySelectorAll('[data-eliminar-miembro]').forEach((btn) => {
+    btn.addEventListener('click', () =>
+      abrirModalEliminarMiembro(
+        Number(btn.dataset.eliminarMiembro),
+        btn.dataset.nombreMiembro || '',
+      ),
+    )
+  })
+}
+
+function abrirModalEliminarMiembro(idMiembro, nombreMiembro) {
+  document.getElementById('delete-miembro-id').value = String(idMiembro)
+  document.getElementById('delete-miembro-mensaje').textContent =
+    `¿Estás seguro de que deseas eliminar permanentemente al miembro #${idMiembro} (${nombreMiembro})?`
+  document.getElementById('modal-eliminar-miembro').classList.remove('oculto')
 }
 
 function enlazarEventosConsulta() {
@@ -748,6 +769,56 @@ function enlazarEventosConsulta() {
       .getElementById(id)
       .addEventListener('change', cargarMiembrosConsulta)
   })
+
+  const modalEliminar = document.getElementById('modal-eliminar-miembro')
+  const cerrarModalEliminar = () => {
+    modalEliminar.classList.add('oculto')
+    document.getElementById('delete-miembro-id').value = ''
+  }
+
+  document
+    .getElementById('btn-cerrar-modal-eliminar-miembro')
+    .addEventListener('click', cerrarModalEliminar)
+  document
+    .getElementById('btn-cancelar-modal-eliminar-miembro')
+    .addEventListener('click', cerrarModalEliminar)
+
+  modalEliminar.addEventListener('click', (e) => {
+    if (e.target === modalEliminar) {
+      cerrarModalEliminar()
+    }
+  })
+
+  document
+    .getElementById('btn-confirmar-eliminar-miembro')
+    .addEventListener('click', async () => {
+      const idMiembro = Number(
+        document.getElementById('delete-miembro-id').value,
+      )
+      if (!idMiembro) return
+
+      const btnConfirmar = document.getElementById(
+        'btn-confirmar-eliminar-miembro',
+      )
+      btnConfirmar.disabled = true
+
+      try {
+        const res = await apiFetch(
+          `api/miembros.php?id=${encodeURIComponent(idMiembro)}`,
+          {
+            method: 'DELETE',
+            body: { id_miembro: idMiembro },
+          },
+        )
+        cerrarModalEliminar()
+        mostrarNotificacion(res.message, 'exito')
+        await cargarMiembrosConsulta()
+      } catch (err) {
+        mostrarNotificacion(err.message, 'error')
+      } finally {
+        btnConfirmar.disabled = false
+      }
+    })
 }
 
 async function cargarPagosMiembro(idMiembro) {

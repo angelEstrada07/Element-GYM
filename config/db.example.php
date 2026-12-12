@@ -11,7 +11,7 @@ define('DB_NAME', 'if0_43617401_gym');
 define('DB_USER', 'USUARIO');
 define('DB_PASS', 'PASSWORD');
 define('DB_CHARSET', 'element_gym');
-x
+
 function obtenerConexion(): PDO
 {
     static $pdo = null;
